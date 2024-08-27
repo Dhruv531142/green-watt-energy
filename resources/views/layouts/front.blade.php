@@ -38,12 +38,21 @@
 
     <!-- Main Stylesheet -->
     <link rel="stylesheet" href="{{asset('assets/css/style.css')}}">
+    <style>
+        .error{
+            color: red
+        }
+    </style>
 
 </head>
 <body class="body-wrapper home-one" data-scroll-animation="true">
 
 @include('partials.front.header')
-
+@if($errors->any())
+@foreach ($errors->all() as $error)
+<div class="alert alert-danger"> {{$error}} </div>
+@endforeach
+@endif
 @yield('content')
 
 @include('partials.front.footer')

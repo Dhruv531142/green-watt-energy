@@ -129,7 +129,7 @@
 	});
 
 
-	
+
 
 
 	/**
@@ -235,3 +235,39 @@
 	});
 
 })(jQuery);
+
+function isNumber(evt) {
+    var iKeyCode = (evt.which) ? evt.which : evt.keyCode
+    if (iKeyCode != 46 && iKeyCode > 31 && (iKeyCode < 48 || iKeyCode > 57) || evt.target.value.length>9)
+        return false;
+
+    return true;
+}
+
+function checkValidInput(input) {
+    if (/^\s/.test(input.value))
+        input.value = '';
+}
+
+$("#inquiry-form").validate({
+    rules: {
+        mobile: {
+            required: true,
+            number: true,
+            minlength: 10,
+            maxlength: 10
+        },
+    },
+    messages: {
+        mobile: {
+            required: "Please enter your phone number",
+            number: "Phone number must be numeric",
+            minlength: "Phone number must be equal to 10 digits",
+            maxlength: "Phone number must be equal to 10 digits"
+        }
+    },
+    submitHandler: function(form) {
+        form.submit();
+    }
+});
+
