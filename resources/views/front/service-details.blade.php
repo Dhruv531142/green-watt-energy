@@ -6,10 +6,10 @@
         <div class="container">
             <div class="col-lg-10 offset-lg-1 text-center">
                 <div class="section-top-title">
-                    <h1>{{$service->title}}</h1>
+                    <h1>{{ $service->title }}</h1>
                     <ul>
-                        <li><a href="{{url('services')}}">Services</a></li>
-                        <li> > {{$service->title}}</li>
+                        <li><a href="{{ url('services') }}">Services</a></li>
+                        <li> > {{ $service->title }}</li>
                     </ul>
                 </div><!-- //.HERO-TEXT -->
             </div><!--- END COL -->
@@ -24,11 +24,10 @@
                 <div class="col-lg-4 col-sm-12 col-xs-12">
                     <div class="single_ser_info">
                         <h4>Services</h4>
-                        <a href="#">Business Advice <i class="fa-solid fa-arrow-right"></i></a>
-                        <a href="#">Logo Marketing <i class="fa-solid fa-arrow-right"></i></a>
-                        <a href="#">Regular the product <i class="fa-solid fa-arrow-right"></i></a>
-                        <a href="#">Precious metal stant <i class="fa-solid fa-arrow-right"></i></a>
-                        <a href="#">Labratory big service <i class="fa-solid fa-arrow-right"></i></a>
+                        @foreach ($other_services as $other_service)
+                            <a href="{{ url('services/' . $other_service->slug) }}">{{ $other_service->title }}<i
+                                    class="fa-solid fa-arrow-right"></i></a>
+                        @endforeach
                     </div>
                     <div class="single_brochure">
                         <h4>Brochure</h4>
@@ -48,31 +47,27 @@
                 </div>
                 <div class="col-lg-8 col-sm-12 col-xs-12">
                     <div class="single_pro_details single_ser_details">
-                        <div class="srex-single-pro-img">
-                            <img src="{{asset('assets/images/single_pro_img.png')}}" alt="" />
-                        </div>
-                        <h1>Benefit Of Solar Energy</h1>
-                        <p>Nullam vel nibh facilisis lectus fermentum ultrices quis non risus. Lore ipsum dolor sit
-                            amet, consectetur adipiscing elit.</p>
-                        <ul>
-                            <li><i class="fa-solid fa-check"></i> Creating a Bananced And Nutritions</li>
-                            <li><i class="fa-solid fa-check"></i> The importance Of staying Hydraed</li>
-                            <li><i class="fa-solid fa-check"></i> The Link Between Mental Health</li>
-                            <li><i class="fa-solid fa-check"></i> How to get Enough Sleep</li>
-                        </ul>
-                        <p>Nullam vel nibh facilisis lectus fermentum ultrices quis non risus. Lore ipsum dolor sit
-                            amet, consectetur adipiscing elit. In hac habit asse pla dictumst. Duis porta, quam ut
-                            finibus ultrices, lorem lacus. Nullam vel nibh facilisis lectus fermentum ultrices quis non
-                            risus. Lore ipsum dolor sit amet, consectetur adipiscing elit. In hac habit asse pla
-                            dictumst. Duis porta, quam ut finibus ultrices, lorem lacus.</p>
-                        <h4>Simple Four Steps</h4>
-                        <p>Nullam vel nibh facilisis lectus fermentum ultrices quis non risus. Lore ipsum dolor sit
-                            amet, consectetur adipiscing elit. In hac habit asse pla dictumst. Duis porta, quam ut
-                            finibus ultrices, lorem lacus</p>
+                        @if (isset($service->main_image) && !empty($service->main_image))
+                            <div class="srex-single-pro-img">
+                                <img src="{{ $service->main_image->url ?? '' }}" alt="" />
+                            </div>
+                        @endif
+                        {!! $service->description !!}
                     </div>
                 </div>
             </div>
         </div>
+        @if (isset($service->gallary) && !empty($service->gallary))
+            <div class="container">
+                <div class="row">
+                    @foreach ($service->gallary as $gallery_image)
+                        <div class="col-md-3">
+                            <img src="{{ $gallery_image->url }}">
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+        @endif
     </section>
     <!--  Latest PortFolio End -->
     @include('partials.front.contact-form')

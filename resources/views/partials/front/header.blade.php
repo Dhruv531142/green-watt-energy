@@ -20,23 +20,11 @@
                 <li>
                     <a href="{{url('services')}}">Services <i class="fa-solid fa-angle-down"></i></a>
                     <ul class="ud-main-menu__sub-menu">
-                        <li>
-                            <a href="{{url('solar-photovoltaic-system')}}">Solar Photovoltaic (PV) System</a>
-                        </li>
-                        <li>
-                            <a href="{{url('concentrated-solar-thermal')}}">Concentrated Solar Thermal</a>
-                        </li>
-                        <li>
-                            <a href="{{url('emerging-technologies')}}">Emerging Technologies</a>
-                        </li>
-                        <li>
-                            <a href="{{url('diesel-gas-based-captive-and-co-generation-power-plants')}}">Diesel/Gas-based
-                                Captive / Co-generation Power Plants</a>
-                        </li>
-                        <li>
-                            <a href="{{url('building-integrated-photovoltaic-system')}}">Building Integrated
-                                Photovoltaic System</a>
-                        </li>
+                        @foreach ($data['services'] as $service)
+                            <li>
+                                <a href="{{url('services/'.$service->slug)}}">{{$service->title}}</a>
+                            </li>
+                        @endforeach
                     </ul>
                 </li>
                 <li>

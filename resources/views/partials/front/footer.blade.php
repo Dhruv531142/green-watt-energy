@@ -51,10 +51,7 @@
                                     </div>
                                     <div class="srex-footer__contact__text">
                                         <p>
-                                            <a href="mailto:info@driller.com">info@driller.com</a>
-                                        </p>
-                                        <p>
-                                            <a href="mailto:info.example@driller.com">info.example@driller.com</a>
+                                            <a href="mailto:{{config('settings.email')}}">{{config('settings.email')}}</a>
                                         </p>
                                     </div>
                                 </li>
@@ -91,40 +88,32 @@
                 </div>
                 <div class="col-6 col-lg-3 col-md-6">
                     <div class="srex-footer__links__wrapper">
-                        <h4>More Service</h4>
+                        <h4>Our Services</h4>
                         <div class="srex-footer__links__content">
                             <ul class="srex-footer__links__list">
-                                <li>
-                                    <a href="#">Accounting</a>
-                                </li>
-                                <li>
-                                    <a href="#">Risk Management</a>
-                                </li>
-                                <li>
-                                    <a href="#">Accounting</a>
-                                </li>
-                                <li>
-                                    <a href="#">Marketing</a>
-                                </li>
-                                <li>
-                                    <a href="#">Financial</a>
-                                </li>
+                                @foreach ($data['services'] as $service)
+                                    <li>
+                                        <a href="{{url('services/'.$service->slug)}}">{{$service->title}}</a>
+                                    </li>
+                                @endforeach
                             </ul>
                         </div>
                     </div>
                 </div>
                 <div class="col-12 col-lg-3 col-md-6">
                     <div class="srex-footer__links__wrapper">
-                        <h4>Contact Us</h4>
+                        <h4>Get A Quoat</h4>
                         <div class="srex-footer__links__content">
                             <div class="srex-footer__newsletter">
                                 <p>
-                                    It is a long established fact that a reader will be distracted
+                                    Request a quote to discover eco-friendly energy solutions tailored to your needs.
                                 </p>
                                 <div class="srex-news-letter__box__right">
                                     <form class="text-center" action="{{url('inquiry')}}" method="POST">
                                         @csrf
-                                        <input placeholder="Enter your phone" type="text" name="mobile">
+                                        <input placeholder="Enter your phone" type="text" name="mobile" onkeypress="return isNumber(event)">
+                                        <div class="g-recaptcha mb-2" data-sitekey="{{ config('settings.captcha_site_key') }}">
+                                        </div>
                                         <button type="submit" class="srex-btn srex-btn--primary">
                                             Get A Quoat
                                         </button>
@@ -149,13 +138,10 @@
                 <div class="col-12 col-md-6">
                     <ul class="srex-footer__bottom__links">
                         <li>
-                            <a href="#">Service</a>
+                            <a href="#">Privacy & Policy</a>
                         </li>
                         <li>
-                            <a href="#">Section</a>
-                        </li>
-                        <li>
-                            <a href="#">About</a>
+                            <a href="#">Terms & Condition</a>
                         </li>
                     </ul>
                 </div>

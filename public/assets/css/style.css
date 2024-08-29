@@ -596,7 +596,7 @@ input:focus {
 }
 
 /*------------------------------------
-	Icon List 
+	Icon List
 ------------------------------------*/
 .srex-icon-list ul li {
   display: -ms-flexbox;
@@ -2945,7 +2945,7 @@ input:focus {
 	padding-bottom: 30px;
 }
 .spdi_info_details span{font-weight:600;}
-.spdi_info p{}
+.spdi_info p{word-wrap: break-word;}
 .spdi_social_rat {text-align:center;}
 .spdi_social_rat h4 {
 	/* float: left; */
@@ -4899,7 +4899,7 @@ input:focus {
 .section-top-title {
 	position: relative;
 }
-@media only screen and (max-width:480px) { 
+@media only screen and (max-width:480px) {
     .section-top-title { width: 100% }
 }
 .section-top-title h1 {
@@ -4981,12 +4981,12 @@ padding: 40px;
 	box-shadow: none;
 }
 .blog-img img{position: relative;}
-@media only screen and (max-width:768px) { 
+@media only screen and (max-width:768px) {
 .blog-img img{width:100%;}
 }
 .blog-img a {
 	position: absolute;
-	left: 50%;
+	left: 48%;
 	margin-top: 40px;
 	background: #F3F4F3;
 	padding: 7px 20px;
@@ -4998,12 +4998,13 @@ padding: 40px;
 	border: 1px solid #999393;
 }
 
-.post-slide-blog h2 {
+/* .post-slide-blog h2 {
 	font-weight: 700;
 	font-size: 20px;
 	margin-bottom: 20px;
-}
-.post-slide-blog h2 a {
+} */
+.post-slide-blog h2 {
+    font-weight: 700;
 	font-size: 40px;
 	margin-bottom: 20px;
 	display: block;
@@ -5039,7 +5040,26 @@ ul.blog_pagination li a {
 	text-align: center;
 	width: 50px;
 }
+ul.blog_pagination li span {
+	border: 1px solid #F8F7F0;
+	border-radius: 3px;
+	/* color: #1d293e; */
+	display: block;
+	font-size: 18px;
+	font-weight: 600;
+	background: #F8F7F0;
+	height: 50px;
+	line-height: 50px;
+	margin: 5px;
+	text-align: center;
+	width: 50px;
+}
 ul.blog_pagination li a:hover {
+    color: #fff;
+    background: #1D8F2C;
+    border: 1px solid #1D8F2C;
+}
+ul.blog_pagination .active span{
     color: #fff;
     background: #1D8F2C;
     border: 1px solid #1D8F2C;
@@ -5067,7 +5087,7 @@ ul.blog_pagination li a:hover {
 	/* box-shadow: 0 10px 40px -10px rgba(0,64,128,.2); */
 }
 .tag{overflow: hidden;}
-@media only screen and (max-width:768px) { 
+@media only screen and (max-width:768px) {
     .blog_search { margin-top: 60px }
 }
 .blog_search{}
@@ -5090,6 +5110,8 @@ ul.blog_pagination li a:hover {
 .single_latest_blog img {
 	float: left;
 	margin-right: 10px;
+    max-height: 89px;
+    max-width: 92px;
 }
 .single_latest_blog span i{color: #1D8F2C;margin-right:10px;}
 .single_latest_blog a {
@@ -5246,7 +5268,7 @@ text-transform: capitalize;}
 .comment_form input, .comment_form textarea  {border:1px solid #ddd;}
 
 .comment_form textarea {border:1px solid #ddd;}
-@media only screen and (max-width:768px) { 
+@media only screen and (max-width:768px) {
     .comment_form textarea { width: 100% }
 }
 /*END BLOG SINGLE PAGE DESIGN*/
