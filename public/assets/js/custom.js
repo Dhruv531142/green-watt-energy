@@ -129,7 +129,7 @@
 	});
 
 
-	
+
 
 
 	/**
@@ -235,3 +235,87 @@
 	});
 
 })(jQuery);
+
+function isNumber(evt) {
+    var iKeyCode = (evt.which) ? evt.which : evt.keyCode
+    if (iKeyCode != 46 && iKeyCode > 31 && (iKeyCode < 48 || iKeyCode > 57) || evt.target.value.length>9)
+        return false;
+
+    return true;
+}
+
+function checkValidInput(input) {
+    if (/^\s/.test(input.value))
+        input.value = '';
+}
+
+$("#inquiry-form").validate({
+    ignore: ":hidden:not(#hiddenRecaptcha)",
+    rules: {
+        mobile: {
+            required: true,
+            number: true,
+            minlength: 10,
+            maxlength: 10
+        },
+        hiddenRecaptcha: {
+            required: function() {
+                if (grecaptcha.getResponse(captcha1) == '') {
+                    return true;
+                } else {
+                    return false;
+                }
+            }
+        },
+    },
+    messages: {
+        mobile: {
+            required: "Please enter your phone number",
+            number: "Phone number must be numeric",
+            minlength: "Phone number must be equal to 10 digits",
+            maxlength: "Phone number must be equal to 10 digits"
+        },
+        hiddenRecaptcha: {
+            required: "Please complete the reCAPTCHA."
+        }
+    },
+    submitHandler: function(form) {
+        form.submit();  // Submit the form if all validations are successful
+    }
+});
+
+$("#footer-form").validate({
+    ignore: ":hidden:not(#hiddenRecaptchaFooter)",
+    rules: {
+        mobile: {
+            required: true,
+            number: true,
+            minlength: 10,
+            maxlength: 10
+        },
+        hiddenRecaptchaFooter: {
+            required: function() {
+                if (grecaptcha.getResponse(captcha2) == '') {
+                    return true;
+                } else {
+                    return false;
+                }
+            }
+        },
+    },
+    messages: {
+        mobile: {
+            required: "Please enter your phone number",
+            number: "Phone number must be numeric",
+            minlength: "Phone number must be equal to 10 digits",
+            maxlength: "Phone number must be equal to 10 digits"
+        },
+        hiddenRecaptchaFooter: {
+            required: "Please complete the reCAPTCHA."
+        }
+    },
+    submitHandler: function(form) {
+        form.submit();
+    }
+});
+

@@ -64,4 +64,8 @@ Route::group(['prefix' => 'profile', 'as' => 'profile.', 'namespace' => 'Auth', 
 });
 
 Route::get('/', 'Front\PageController@index');
+Route::post('inquiry','Front\PageController@inquiry');
+Route::get('services/{slug}', 'Front\PageController@service_details');
+Route::get('projects/{slug}', 'Front\PageController@project_details');
+Route::get('blog/{slug}', 'Front\PageController@blog_details');
 Route::get('{any}', 'Front\PageController@index');

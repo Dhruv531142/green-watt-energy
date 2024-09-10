@@ -3,7 +3,7 @@
         <div class="row justify-content-between align-items-center srex-footer-one__top">
             <div class="col-6 col-lg-6 col-md-6">
                 <img
-                    src="assets/images/logo-black.png"
+                    src="{{asset('assets/images/green-watt-energy.png')}}"
                     alt="Logo">
             </div>
             <div class="col-lg-6 col-6 col-md-6">
@@ -31,22 +31,17 @@
                                     </div>
                                     <div class="srex-footer__contact__text">
                                         <p>
-                                            <a href="tel:+11234567890">+(1) 123 456 7890</a>
-                                        </p>
-                                        <p>
-                                            <a href="tel:+10987654321">+(1) 098 765 4321</a>
+                                            <a href="tel:{{config('settings.rel_number')}}">{{config('settings.rel_number_display')}}</a>
                                         </p>
                                     </div>
                                 </li>
                                 <li>
-                                    <div class="srex-footer__contact__icon">
-                                        <i class="fa-solid fa-paper-plane"></i>
+                                    <div class="srex-footer__contact__icon" style="width: 90px">
+                                        <i class="fa-solid fa-location-dot"></i>
                                     </div>
                                     <div class="srex-footer__contact__text">
                                         <p>
-                                            Burmsille Street, MN 55337,
-                                            <br>
-                                            United States
+                                            {{config('settings.address')}}
                                         </p>
                                     </div>
                                 </li>
@@ -56,10 +51,7 @@
                                     </div>
                                     <div class="srex-footer__contact__text">
                                         <p>
-                                            <a href="mailto:info@driller.com">info@driller.com</a>
-                                        </p>
-                                        <p>
-                                            <a href="mailto:info.example@driller.com">info.example@driller.com</a>
+                                            <a href="mailto:{{config('settings.email')}}">{{config('settings.email')}}</a>
                                         </p>
                                     </div>
                                 </li>
@@ -73,19 +65,22 @@
                         <div class="srex-footer__links__content">
                             <ul class="srex-footer__links__list">
                                 <li>
-                                    <a href="#">About US</a>
+                                    <a href="{{url('')}}">Home</a>
                                 </li>
                                 <li>
-                                    <a href="#">Our Service</a>
+                                    <a href="{{url('about')}}">About US</a>
                                 </li>
                                 <li>
-                                    <a href="#">What We Do</a>
+                                    <a href="{{url('services')}}">Services</a>
                                 </li>
                                 <li>
-                                    <a href="#">Out Team</a>
+                                    <a href="{{url('projects')}}">Projects</a>
                                 </li>
                                 <li>
-                                    <a href="#">Contact</a>
+                                    <a href="{{url('blog')}}">Blog</a>
+                                </li>
+                                <li>
+                                    <a href="{{url('contact')}}">Contact</a>
                                 </li>
                             </ul>
                         </div>
@@ -93,41 +88,45 @@
                 </div>
                 <div class="col-6 col-lg-3 col-md-6">
                     <div class="srex-footer__links__wrapper">
-                        <h4>More Service</h4>
+                        <h4>Our Services</h4>
                         <div class="srex-footer__links__content">
                             <ul class="srex-footer__links__list">
-                                <li>
-                                    <a href="#">Accounting</a>
-                                </li>
-                                <li>
-                                    <a href="#">Risk Management</a>
-                                </li>
-                                <li>
-                                    <a href="#">Accounting</a>
-                                </li>
-                                <li>
-                                    <a href="#">Marketing</a>
-                                </li>
-                                <li>
-                                    <a href="#">Financial</a>
-                                </li>
+                                @foreach ($data['services'] as $service)
+                                    <li>
+                                        <a href="{{url('services/'.$service->slug)}}">{{$service->title}}</a>
+                                    </li>
+                                @endforeach
                             </ul>
                         </div>
                     </div>
                 </div>
                 <div class="col-12 col-lg-3 col-md-6">
                     <div class="srex-footer__links__wrapper">
-                        <h4>Newsletter</h4>
+                        <h4>Get A Quoat</h4>
                         <div class="srex-footer__links__content">
                             <div class="srex-footer__newsletter">
                                 <p>
-                                    It is a long established fact that a reader will be distracted
+                                    Request a quote to discover eco-friendly energy solutions tailored to your needs.
                                 </p>
                                 <div class="srex-news-letter__box__right">
-                                    <form class="text-center">
-                                        <input placeholder="Enter your email" type="text">
-                                        <button type="button" class="srex-btn srex-btn--primary">
-                                            Subscribe Now
+                                    <form class="text-center" action="{{url('inquiry')}}" method="POST" id="footer-form">
+                                        @csrf
+                                        <input placeholder="Enter your phone" type="text" name="mobile" onkeypress="return isNumber(event)">
+                                        @if ($errors->has('mobile'))
+                                            <div class="invalid-feedback">
+                                                {{ $errors->first('mobile') }}
+                                            </div>
+                                        @endif
+                                        <div id="captcha2" class="g-recaptcha mb-2" data-sitekey="{{ config('settings.captcha_site_key') }}">
+                                        </div>
+                                        <input type="hidden" name="hiddenRecaptchaFooter" id="hiddenRecaptchaFooter">
+                                        @if ($errors->has('g-recaptcha-response'))
+                                            <div class="invalid-feedback">
+                                                {{ $errors->first('g-recaptcha-response') }}
+                                            </div>
+                                        @endif
+                                        <button type="submit" class="srex-btn srex-btn--primary">
+                                            Get A Quoat
                                         </button>
                                     </form>
                                 </div>
@@ -144,19 +143,16 @@
             <div class="row">
                 <div class="col-12 col-md-6">
                     <p>
-                        &copy; {{date('Y')}} Green Watt Energy | All Rights Reserved
+                        &copy; {{date('Y')}} Green Watt Energy | Developed By: <a target="__blank" href="https://www.trentiums.com/" style="color: #1D8F2C">Trentium Solution</a>
                     </p>
                 </div>
                 <div class="col-12 col-md-6">
                     <ul class="srex-footer__bottom__links">
                         <li>
-                            <a href="#">Service</a>
+                            <a href="{{url('privacy-policy')}}">Privacy & Policy</a>
                         </li>
                         <li>
-                            <a href="#">Section</a>
-                        </li>
-                        <li>
-                            <a href="#">About</a>
+                            <a href="{{url('terms-condition')}}">Terms & Condition</a>
                         </li>
                     </ul>
                 </div>
@@ -190,5 +186,23 @@
     <script src="{{asset('assets/vendors/jquery-mixitup/jquery-mixitup.min.js')}}"></script>
 
     <!-- Custom JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.21.0/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.21.0/additional-methods.min.js"></script>
+    <script src="https://www.google.com/recaptcha/api.js?onload=onloadCallback&render=explicit" async defer></script>
+    <script>
+        var captcha1, captcha2;
+
+        var onloadCallback = function() {
+    // Render the first reCAPTCHA widget and get its widget ID
+    captcha1 = grecaptcha.render('captcha1', {
+        'sitekey': '{{ config("settings.captcha_site_key") }}'
+    });
+
+    // Render the second reCAPTCHA widget and get its widget ID
+    captcha2 = grecaptcha.render('captcha2', {
+        'sitekey': '{{ config("settings.captcha_site_key") }}'
+    });
+};
+    </script>
     <script src="{{asset('assets/js/custom.js')}}"></script>
 </footer>

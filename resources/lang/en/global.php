@@ -322,5 +322,5 @@ return [
     'leave'                          => 'Leave',
     'calendar'                       => 'Calendar',
     'messenger'                      => 'Messenger',
-
+    'contact_form_message'           => 'Your details sent successfully our team will shortly contact you',
 ];
