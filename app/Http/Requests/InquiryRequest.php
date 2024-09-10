@@ -31,8 +31,8 @@ class InquiryRequest extends FormRequest
             'g-recaptcha-response' => [
                 'required',
                 function (string $attribute, mixed $value, Closure $fail) {
-                    $response = Http::withOptions([
-                        'verify' => false // Disable SSL certificate verification
+                    Http::withOptions([
+                        'verify' => true // Disable SSL certificate verification
                     ])->post('https://www.google.com/recaptcha/api/siteverify', [
                         'secret' => config('settings.captcha_secret_key'),
                         'response' => $value,

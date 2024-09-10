@@ -16,6 +16,11 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:site_name" content="Green Watt Energy">
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{$data['meta_title'] }}" />
+    <meta name="twitter:description" content="{{$data['meta_description'] }}" />
+    <meta name="twitter:url" content="{{url()->current()}}" />
+    <meta name="twitter:image" content="{{ asset('front/images/logo.png') }}" />
     <link rel="canonical" href="{{ url()->current() }}">
     <meta name="description" content="{{ $data['meta_description'] }}">
     <!-- Favicon -->
@@ -42,8 +47,11 @@
         .error{
             color: red
         }
+        .invalid-feedback{
+            display: block !important;
+        }
     </style>
-
+    @yield('style')
 </head>
 <body class="body-wrapper home-one" data-scroll-animation="true">
 
@@ -52,6 +60,16 @@
 @foreach ($errors->all() as $error)
 <div class="alert alert-danger"> {{$error}} </div>
 @endforeach
+@endif
+@if (session('success'))
+<div class="alert alert-success" role="alert">
+    {{ session('success') }}
+</div>
+@endif
+@if (session('error'))
+<div class="alert alert-danger" role="alert">
+    {{ session('error') }}
+</div>
 @endif
 @yield('content')
 

@@ -1,5 +1,34 @@
 @extends('layouts.front')
 
+@section('style')
+<script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "url": "https://greenwattenergy.co.in/blog/{{ $blog->slug }}",
+        "mainEntityOfPage": "https://greenwattenergy.co.in/blog",
+        "headline": "{{$blog->title}}",
+        "description": "{{$blog->short_description}}",
+        @php
+            $created_at = Carbon\Carbon::parse($blog->created_at)->format('Y-m-d');
+        @endphp
+        "datePublished": "{{$created_at}}",
+        @php
+            $updated_at = Carbon\Carbon::parse($blog->updated_at)->format('Y-m-d');
+        @endphp
+        "dateModified": "{{$updated_at}}",
+        "image": "{{ $blog->blog_image->url ?? '' }}",
+        "publisher": {
+            "@type": "Organization",
+            "name": "Green Watt Energy",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "{{ asset('assets/images/green-watt-energy.png') }}"
+            }
+        }
+    }
+</script>
+@endsection
 @section('content')
     <!-- START SECTION TOP -->
     <section class="section-top">
@@ -30,38 +59,19 @@
                         </div>
                         @endif
                         <span><i class="fa-regular fa-calendar-days"></i> {{ \Carbon\Carbon::parse($blog->created_at)->format('F d, Y') }}</span>
-                        <h2>Harnessing the power of the sun: A guide to solar Energy</h2>
-                        <p>It is a long established fact that a reader will be distracted by the readable content of a page
-                            when looking at its layout. The point of using is that it has a more-or-less normal distribution
-                            of letters, as opposed to using here making it look like readable English. Many desktop
-                            publishing packages.</p>
-                        <p>It is a long established fact that a reader will be distracted by the readable content of a page
-                            when looking at its layout. The point of using is that it has a more-or-less normal distribution
-                            of letters, as opposed to using here making it look like readable English. Many desktop
-                            publishing packages.</p>
-                        <div class="single_quote">
-                            <i class="fa-solid fa-quote-right"></i>
-                            <p>It is a long established fact that a reader will be distracted by the readable content of a
-                                page when looking at its layout.</p>
-                            <span>- Mark Wood</span>
-                        </div>
-                        <p>It is a long established fact that a reader will be distracted by the readable content of a page
-                            when looking at its layout. The point of using is that it has a more-or-less normal distribution
-                            of letters, as opposed to using here making it look like readable English. Many desktop
-                            publishing packages.</p>
-                        <div class="sb_img">
-                            <img src="assets/images/blog/3.png" class="img-fluid" alt="" />
-                            <h4>Country the popular</h4>
-                            <p>It is a long established fact that a reader will be distracted by the readable content of a
-                                page when looking at its layout. The point of using is that it has a more-or-less normal
-                                distribution of letters, as opposed to using here making it look like readable English. Many
-                                desktop publishing packages.</p>
-                        </div>
-
+                        {!! $blog->description !!}
                     </div>
+                    @if (isset($blog->gallary) && !empty($blog->gallary))
                     <div class="container">
-
+                        <div class="row">
+                            @foreach ($blog->gallary as $blog_image)
+                                <div class="col-md-4">
+                                    <img src="{{ $blog_image->url }}">
+                                </div>
+                            @endforeach
+                        </div>
                     </div>
+                    @endif
                 </div><!-- END COL-->
                 <div class="col-lg-4 col-sm-12 col-xs-12">
                     <div class="latest_blog wow fadeInRight">

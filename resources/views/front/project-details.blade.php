@@ -1,5 +1,26 @@
 @extends('layouts.front')
 
+@section('style')
+<script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Project",
+        "name": "{{ $project->title }}",
+        "description": "{{ $project->sort_description }}",
+        "image": [
+          @if (isset($project->main_image) && !empty($project->main_image))
+            "{{$project->main_image->url}}"{{isset($project->gallary) && count($project->gallary)>0 ? ',' : ''}}
+          @endif
+          @if (isset($project->gallary) && !empty($project->gallary))
+            @foreach ($project->gallary as $k=>$gallery_image_item)
+                "{{ $gallery_image_item->url }}"{{$k+1==count($project->gallary) ? '' : ','}}
+            @endforeach
+          @endif
+        ],
+        "url": "https://greenwattenergy.co.in/projects/{{ $project->slug }}"
+    }
+</script>
+@endsection
 @section('content')
     <!-- START SECTION TOP -->
     <section class="section-top">

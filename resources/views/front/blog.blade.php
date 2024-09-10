@@ -1,5 +1,43 @@
 @extends('layouts.front')
 
+@section('style')
+<script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Blog",
+        "url": "https://greenwattenergy.co.in/blogs",
+        "mainEntity": {
+        "@type": "Organization",
+        "name": "Green Watt Energy",
+        "url": "https://greenwattenergy.co.in/",
+        "logo": "{{ asset('assets/images/green-watt-energy.png') }}"
+        },
+        "blogPost": [
+            @foreach ($data['blogs'] as $k=>$blogDetails)
+            {
+                "@type": "BlogPosting",
+                "headline": "{{ $blogDetails->title }}",
+                "description": "{{ $blogDetails->short_description }}",
+                @php
+                    $created_at = Carbon\Carbon::parse($blogDetails->created_at)->format('Y-m-d');
+                @endphp
+                "datePublished": "{{$created_at}}",
+                "url": "https://greenwattenergy.co.in/blog/{{ $blogDetails->slug }}",
+                "image": "{{ $blogDetails->main_image->url ?? '' }}",
+                "publisher": {
+                    "@type": "Organization",
+                    "name": "Green Watt Energy",
+                    "logo": {
+                        "@type": "ImageObject",
+                        "url": "{{ asset('assets/images/green-watt-energy.png') }}"
+                    }
+                }
+            }{{$k+1==count($data['blogs']) ? '' : ','}}
+            @endforeach
+        ]
+    }
+</script>
+@endsection
 @section('content')
     <!-- START SECTION TOP -->
     <section class="section-top">
@@ -40,7 +78,7 @@
                 <div class="col-lg-4 col-sm-12 col-xs-12">
                     <div class="latest_blog wow fadeInRight">
                         <h4 class="blog_sidebar_title">. Latest Blog</h4>
-                        @foreach ($latest_blogs as $latest_blog)
+                        @foreach ($data['latest_blogs'] as $latest_blog)
                             <div class="single_latest_blog">
                                 <div class="row">
                                     @if (isset($latest_blog->main_image) && !empty($latest_blog->main_image))

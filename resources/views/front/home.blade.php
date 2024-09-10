@@ -1,4 +1,40 @@
 @extends('layouts.front')
+@section('style')
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Green Watt Energy",
+        "url": "https://greenwattenergy.co.in/",
+        "logo": "{{ asset('assets/images/green-watt-energy.png') }}",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "{{config('settings.rel_number')}}",
+          "contactType": "Customer Service"
+        },
+        {{-- "sameAs": [
+          "https://wa.me/+917359352645",
+          "https://www.facebook.com/JPSONSENGINEERING",
+          "https://in.linkedin.com/company/jp-sons-engineering"
+        ], --}}
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "213, Blue Stone Complex, NR. Shyamdham Mandir, Sarthana Jakatnaka",
+          "addressLocality": "Surat",
+          "addressRegion": "GJ",
+          "postalCode": "395006",
+          "addressCountry": "IN"
+        },
+        "description": "Welcome to GreenWatt Energy, your source for eco-friendly power solutions. We offer Solar PV Systems, CST technology, Diesel/Gas-Based systems, and Captive/Co-Generation Power Plants to meet diverse energy needs and contribute to a greener future.",
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.9",
+          "reviewCount": "958"
+        },
+        "areaServed": "IN"
+    }
+</script>
+@endsection
 @section('content')
 
     <!-- Hero Start -->
@@ -255,23 +291,6 @@
         </div>
     </section>
     <!-- About US Bottom End-->
-
-
-    <!-- Video Section Start -->
-    <div class="srex-video srex-section mt-1">
-        <div class="container-fluid">
-            <div class="srex-video__box">
-                <a
-                    href="https://www.youtube.com/watch?v=bYsgGkKksvs"
-                    class="srex-video__play__btn popup-video"
-                >
-                    <i class="fa-solid fa-play"></i>
-                </a>
-                <img src="{{asset('assets/images/video-section.png')}}" alt="Video">
-            </div>
-        </div>
-    </div>
-    <!-- Video Section End -->
 
     @include('partials.front.contact-form')
 

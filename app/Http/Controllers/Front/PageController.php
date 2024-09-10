@@ -97,6 +97,6 @@ class PageController extends Controller
         $request['ip'] = $request->ip();
         Inquiry::create($request->all());
         Mail::to('info@greenwattenergy.co.in')->send(new InquiryMail($request));
-        return redirect()->back()->with('success','Your Inquiry sent successfully');
+        return redirect()->back()->with('success',trans('global.contact_form_message'));
     }
 }

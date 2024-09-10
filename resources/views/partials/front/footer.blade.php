@@ -37,7 +37,7 @@
                                 </li>
                                 <li>
                                     <div class="srex-footer__contact__icon" style="width: 90px">
-                                        <i class="fa-solid fa-paper-plane"></i>
+                                        <i class="fa-solid fa-location-dot"></i>
                                     </div>
                                     <div class="srex-footer__contact__text">
                                         <p>
@@ -109,11 +109,22 @@
                                     Request a quote to discover eco-friendly energy solutions tailored to your needs.
                                 </p>
                                 <div class="srex-news-letter__box__right">
-                                    <form class="text-center" action="{{url('inquiry')}}" method="POST">
+                                    <form class="text-center" action="{{url('inquiry')}}" method="POST" id="footer-form">
                                         @csrf
                                         <input placeholder="Enter your phone" type="text" name="mobile" onkeypress="return isNumber(event)">
-                                        <div class="g-recaptcha mb-2" data-sitekey="{{ config('settings.captcha_site_key') }}">
+                                        @if ($errors->has('mobile'))
+                                            <div class="invalid-feedback">
+                                                {{ $errors->first('mobile') }}
+                                            </div>
+                                        @endif
+                                        <div id="captcha2" class="g-recaptcha mb-2" data-sitekey="{{ config('settings.captcha_site_key') }}">
                                         </div>
+                                        <input type="hidden" name="hiddenRecaptchaFooter" id="hiddenRecaptchaFooter">
+                                        @if ($errors->has('g-recaptcha-response'))
+                                            <div class="invalid-feedback">
+                                                {{ $errors->first('g-recaptcha-response') }}
+                                            </div>
+                                        @endif
                                         <button type="submit" class="srex-btn srex-btn--primary">
                                             Get A Quoat
                                         </button>
@@ -132,16 +143,16 @@
             <div class="row">
                 <div class="col-12 col-md-6">
                     <p>
-                        &copy; {{date('Y')}} Green Watt Energy | All Rights Reserved
+                        &copy; {{date('Y')}} Green Watt Energy | Developed By: <a target="__blank" href="https://www.trentiums.com/" style="color: #1D8F2C">Trentium Solution</a>
                     </p>
                 </div>
                 <div class="col-12 col-md-6">
                     <ul class="srex-footer__bottom__links">
                         <li>
-                            <a href="#">Privacy & Policy</a>
+                            <a href="{{url('privacy-policy')}}">Privacy & Policy</a>
                         </li>
                         <li>
-                            <a href="#">Terms & Condition</a>
+                            <a href="{{url('terms-condition')}}">Terms & Condition</a>
                         </li>
                     </ul>
                 </div>
@@ -177,6 +188,21 @@
     <!-- Custom JS -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.21.0/jquery.validate.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.21.0/additional-methods.min.js"></script>
+    <script src="https://www.google.com/recaptcha/api.js?onload=onloadCallback&render=explicit" async defer></script>
+    <script>
+        var captcha1, captcha2;
+
+        var onloadCallback = function() {
+    // Render the first reCAPTCHA widget and get its widget ID
+    captcha1 = grecaptcha.render('captcha1', {
+        'sitekey': '{{ config("settings.captcha_site_key") }}'
+    });
+
+    // Render the second reCAPTCHA widget and get its widget ID
+    captcha2 = grecaptcha.render('captcha2', {
+        'sitekey': '{{ config("settings.captcha_site_key") }}'
+    });
+};
+    </script>
     <script src="{{asset('assets/js/custom.js')}}"></script>
-    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
 </footer>

@@ -1,5 +1,41 @@
 @extends('layouts.front')
 
+@section('style')
+<script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ContactPage",
+        "url": "https://greenwattenergy.co.in/contact",
+        "mainEntity": {
+            "@type": "Organization",
+            "name": "Green Watt Energy",
+            "url": "https://greenwattenergy.co.in/",
+            "logo": "{{ asset('assets/images/green-watt-energy.png') }}",
+            "contactPoint": {
+                "@type": "ContactPoint",
+                "telephone": "{{config('settings.rel_number')}}",
+                "contactType": "Customer Service",
+                "email": "{{config('settings.email')}}",
+                "areaServed": "IN",
+                "availableLanguage": ["gu", "hi", "en"]
+            },
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "213, Blue Stone Complex, NR. Shyamdham Mandir, Sarthana Jakatnaka",
+                "addressLocality": "Surat",
+                "addressRegion": "GJ",
+                "postalCode": "395006",
+                "addressCountry": "IN"
+            }
+            {{-- "sameAs": [
+                "https://wa.me/+917359352645",
+                "https://www.facebook.com/JPSONSENGINEERING",
+                "https://in.linkedin.com/company/jp-sons-engineering"
+            ] --}}
+        }
+    }
+</script>
+@endsection
 @section('content')
     <!-- START SECTION TOP -->
     <section class="section-top">
@@ -70,8 +106,14 @@
                                 <textarea placeholder="Your Message" id="message" rows="5" name="description" oninput=checkValidInput(this)></textarea>
                             </div>
                             <div>
-                                <div class="g-recaptcha" data-sitekey="{{ config('settings.captcha_site_key') }}">
+                                <div id="captcha1" class="g-recaptcha" data-sitekey="{{ config('settings.captcha_site_key') }}">
                                 </div>
+                                <input type="hidden" name="hiddenRecaptcha" id="hiddenRecaptcha">
+                                @if ($errors->has('g-recaptcha-response'))
+                                    <div class="invalid-feedback">
+                                        {{ $errors->first('g-recaptcha-response') }}
+                                    </div>
+                                @endif
                             </div>
                             <div>
                                 <button type="submit" class="srex-btn srex-btn--secondary">Send A Message</button>

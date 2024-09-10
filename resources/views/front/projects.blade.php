@@ -1,5 +1,38 @@
 @extends('layouts.front')
 
+@section('style')
+<script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "url": "https://greenwattenergy.co.in/projects",
+        "mainEntity": {
+          "@type": "Organization",
+          "name": "Green Watt Energy",
+          "url": "https://greenwattenergy.co.in/",
+          "logo": "{{ asset('assets/images/green-watt-energy.png') }}"
+        },
+        "itemListElement": [
+          @foreach ($data['projects'] as $k=>$projectItem)
+          {
+            "@type": "ListItem",
+            "position": {{$k+1}},
+            "item": {
+              "@type": "Project",
+              "name": "{{$projectItem->title}}",
+              "image": "{{$projectItem->main_image->url ?? ''}}",
+              "description": "{{$projectItem->sort_description}}",
+              "brand": {
+                "@type": "Brand",
+                "name": "Green Watt Energy"
+              }
+            }
+          }{{$k+1==count($data['projects']) ? '' : ','}}
+          @endforeach
+        ]
+    }
+</script>
+@endsection
 @section('content')
     <!-- START SECTION TOP -->
     <section class="section-top">

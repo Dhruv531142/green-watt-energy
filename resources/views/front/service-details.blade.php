@@ -1,5 +1,28 @@
 @extends('layouts.front')
 
+@section('style')
+<script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "name": "{{ $service->title }}",
+        "description": "{{ $service->sort_description }}",
+        "provider": {
+          "@type": "Organization",
+          "name": "Green Watt Energy",
+          "url": "https://greenwattenergy.co.in/"
+        },
+        "areaServed": {
+          "@type": "Place",
+          "name": "Location or regions where the service is available"
+        },
+        "serviceType": "Type of service offered (e.g., Consulting, Web Development)",
+        "image": "{{$service->main_image->url ?? ''}}",
+        "url": "https://greenwattenergy.co.in/services/{{ $service->slug }}"
+      }
+
+</script>
+@endsection
 @section('content')
     <!-- START SECTION TOP -->
     <section class="section-top">
