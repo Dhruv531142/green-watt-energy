@@ -98,7 +98,7 @@
                                             <div style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative;">
                                                 <a href="{{url('/')}}" target="_blank" style="box-sizing: border-box; position: relative; color: #596167; font-family: Arial, Helvetica, sans-serif; font-size: 13px;">
                                                     <font face="Arial, Helvetica, sans-seri; font-size: 13px;" size="3" color="#596167" style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative;">
-                                                        <img src="{{asset('assets/images/green-watt-energy.png')}}" alt="green-watt-energy image" style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; width:100px; height:100px; border: none;">
+                                                        <img src="{{asset('assets/images/green-watt-energy.png')}}" alt="green-watt-energy image" style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; border: none;">
                                                 </font></a>
                                             </div>
                                             <!-- padding -->
@@ -284,7 +284,7 @@
                                         <td align="center" style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative;">
                                             <font face="Arial, Helvetica, sans-serif" size="3" color="#96a5b5" style="box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; position: relative; font-size: 13px;">
                                                 <span style="box-sizing: border-box; position: relative; font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: #96a5b5;">
-                                                    label.email_copy_rights_text
+                                                    {{date('Y')}} © Grren Watt Energy. ALL Rights Reserved.
                                                 </span>
                                             </font>
                                         </td>
