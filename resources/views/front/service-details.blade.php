@@ -1,7 +1,7 @@
 @extends('layouts.front')
 
 @section('style')
-<script type="application/ld+json">
+    <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "Service",
@@ -54,19 +54,26 @@
                     </div>
                     <div class="single_brochure">
                         <h4>Brochure</h4>
-                        <div class="single_bro_doc">
-                            <div class="sbd_icon"><i class="fa-regular fa-folder"></i></div>
-                            <h5>Document New business</h5>
-                            <p>Business Consulation</p>
-                            <div class="sbd_icon_two"><i class="fa-solid fa-cloud-arrow-down"></i></div>
-                        </div>
-                        <div class="single_bro_doc">
-                            <div class="sbd_icon"><i class="fa-regular fa-folder"></i></div>
-                            <h5>Document New business</h5>
-                            <p>Business Consulation</p>
-                            <div class="sbd_icon_two"><i class="fa-solid fa-cloud-arrow-down"></i></div>
-                        </div>
+
+                        <a href="{{ asset('assets/images/Brocher_ V_ 17.pdf') }}" download class="text-decoration-none text-dark">
+                            <div class="single_bro_doc">
+                                <div class="sbd_icon"><i class="fa-regular fa-folder"></i></div>
+                                <h5>Green Energy Solutions</h5>
+                                <p>Explore Our Solar Service Brochure</p>
+                                <div class="sbd_icon_two"><i class="fa-solid fa-cloud-arrow-down"></i></div>
+                            </div>
+                        </a>
+{{-- 
+                        <a href="Brocher_ V_ 17" download class="text-decoration-none text-dark">
+                            <div class="single_bro_doc">
+                                <div class="sbd_icon"><i class="fa-regular fa-folder"></i></div>
+                                <h5>Document New Business</h5>
+                                <p>Business Consultation</p>
+                                <div class="sbd_icon_two"><i class="fa-solid fa-cloud-arrow-down"></i></div>
+                            </div>
+                        </a> --}}
                     </div>
+
                 </div>
                 <div class="col-lg-8 col-sm-12 col-xs-12">
                     <div class="single_pro_details single_ser_details">

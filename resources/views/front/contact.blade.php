@@ -125,6 +125,94 @@
         </div>
     </section>
     <!-- Contact Section End -->
+<section class="pt-5 pb-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h4 class="text-danger">- Our Branches</h4>
+            <h2 class="fw-bold">Reach Out to Any of Our Locations</h2>
+            <p class="text-muted">We’re available across multiple locations to serve you better.</p>
+        </div>
+        <div class="row g-4 justify-content-center">
+
+            <!-- Branch 1 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 shadow-sm border-0 p-4 text-center">
+                    <div class="mb-3">
+                        <a href="{{ config('settings.branch1_map_url') }}" target="_blank" class="text-danger text-decoration-none d-inline-block">
+                            <i class="fas fa-map-marker-alt fa-2x mb-2"></i>
+                        </a>
+                        <h5 class="fw-semibold">Head Office</h5>
+                    </div>
+                    <p class="mb-1">
+                        <strong>Address:</strong>
+                        <a href="{{ config('settings.branch1_map_url') }}" target="_blank" class="text-decoration-none">
+                            {{ config('settings.branch1_address') }}
+                        </a>
+                    </p>
+                  
+                    <p>
+                        <strong>Phone:</strong>
+                        <a href="tel:{{ config('settings.branch1_phone') }}" class="text-decoration-none">
+                            {{ config('settings.branch1_mobile') }}
+                        </a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Branch 2 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 shadow-sm border-0 p-4 text-center">
+                    <div class="mb-3">
+                        <a href="{{ config('settings.branch2_map_url') }}" target="_blank" class="text-danger text-decoration-none d-inline-block">
+                            <i class="fas fa-map-marker-alt fa-2x mb-2"></i>
+                        </a>
+                        <h5 class="fw-semibold">Services Center</h5>
+                    </div>
+                    <p class="mb-1">
+                        <strong>Address:</strong>
+                        <a href="{{ config('settings.branch2_map_url') }}" target="_blank" class="text-decoration-none">
+                            {{ config('settings.branch2_address') }}
+                        </a>
+                    </p>
+                   
+                    <p>
+                        <strong>Phone:</strong>
+                        <a href="tel:{{ config('settings.branch2_phone') }}" class="text-decoration-none">
+                            {{ config('settings.branch2_mobile') }}
+                        </a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Branch 3 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 shadow-sm border-0 p-4 text-center">
+                    <div class="mb-3">
+                        <a href="{{ config('settings.branch3_map_url') }}" target="_blank" class="text-danger text-decoration-none d-inline-block">
+                            <i class="fas fa-map-marker-alt fa-2x mb-2"></i>
+                        </a>
+                        <h5 class="fw-semibold">Corporate OfFice</h5>
+                    </div>
+                    <p class="mb-1">
+                        <strong>Address:</strong>
+                        <a href="{{ config('settings.branch3_map_url') }}" target="_blank" class="text-decoration-none">
+                            {{ config('settings.branch3_address') }}
+                        </a>
+                    </p>
+                   
+                    <p>
+                        <strong>Phone:</strong>
+                        <a href="tel:{{ config('settings.branch3_phone') }}" class="text-decoration-none">
+                            {{ config('settings.branch3_mobile') }}
+                        </a>
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
 
     <div class="map_area">
         <div class="container">
