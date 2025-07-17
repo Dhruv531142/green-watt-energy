@@ -1,12 +1,11 @@
 <?php
-Route::redirect('/login', '/login');
- Route::get('/home', function () {
-     if (session('status')) {
-         return redirect()->route('admin.home')->with('status', session('status'));
-     }
+Route::get('/home', function () {
+    if (session('status')) {
+        return redirect()->route('admin.home')->with('status', session('status'));
+    }
 
-     return redirect()->route('admin.home');
- });
+    return redirect()->route('admin.home');
+});
 Auth::routes(['register' => false]);
 
 Route::group(['prefix' => 'admin', 'as' => 'admin.', 'namespace' => 'Admin', 'middleware' => ['auth']], function () {
@@ -67,5 +66,6 @@ Route::get('/', 'Front\PageController@index');
 Route::post('inquiry','Front\PageController@inquiry');
 Route::get('services/{slug}', 'Front\PageController@service_details');
 Route::get('projects/{slug}', 'Front\PageController@project_details');
-Route::get('blog/{slug}', 'Front\PageController@blog_details');
+Route::get('blog/{slug}', 'Front\PageController@blog_details');   
+                                                                           
 Route::get('{any}', 'Front\PageController@index');

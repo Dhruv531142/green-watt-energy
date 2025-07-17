@@ -33,6 +33,9 @@
                 <li>
                     <a href="{{url('blog')}}">Blog</a>
                 </li>
+                 <li>
+                    <a href="{{url('faq')}}">Faq</a>
+                </li>
                 <li>
                     <a href="{{url('contact')}}">Contact</a>
                 </li>

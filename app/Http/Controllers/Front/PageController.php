@@ -99,4 +99,6 @@ class PageController extends Controller
         Mail::to('info@greenwattenergy.co.in')->send(new InquiryMail($request));
         return redirect()->back()->with('success',trans('global.contact_form_message'));
     }
+
+
 }
