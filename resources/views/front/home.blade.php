@@ -1,5 +1,16 @@
 @extends('layouts.front')
 @section('style')
+<style>
+    .srex-portfolio-three{
+        margin-top: 0px;
+    }
+    .srex-portfolio-three__slider__item img {
+        width: 452px;
+        height: 495px;
+        object-fit: cover;
+        border-radius: 8px; /* Optional: Rounded corners */
+    }
+</style>
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -341,6 +352,82 @@
             </div>
         </div>
     </section>
+    	<!-- Video Section Start -->
+		{{-- <div class="srex-video srex-section">
+			<div class="container-fluid">
+				<div class="srex-video__box wow ud-fade-in-up" data-wow-delay="200ms">
+					<a
+						href="https://www.youtube.com/watch?v=bYsgGkKksvs"
+						class="srex-video__play__btn popup-video"
+					>
+						<i class="fa-solid fa-play"></i>
+					</a>
+					<img src="assets/images/video-section.png" alt="Video" >
+				</div>
+			</div>
+		</div> --}}
+		<!-- Video Section End -->
+    	<!-- Portfolio Section Start -->
+		<section >
+    <div class="container">
+        <div class="section-header text-center mb-4">
+            <h3 class="wow fadeInUp">Our Real Clients</h3>
+            <h2 class="text-anime-style-3">Gallery Showcase</h2>
+        </div>
+
+        <div class="srex-portfolio-three srex-section">
+            <div class="srex-portfolio-three__slider">
+                <div class="srex-portfolio-three__slider__item">
+                    <a href="projects-details.html">
+                        <img src="{{asset('assets/images/gallery_1.jpg')}}" alt="Project One">
+                    </a>
+                </div>
+                <div class="srex-portfolio-three__slider__item">
+                    <a href="projects-details.html">
+                        <img src="{{asset('assets/images/gallery_2.jpg')}}" alt="Project Two">
+                    </a>
+                </div>
+                <div class="srex-portfolio-three__slider__item">
+                    <a href="projects-details.html">
+                        <img src="{{asset('assets/images/gallery_3.jpg')}}" alt="Project Three">
+                    </a>
+                </div>
+                <div class="srex-portfolio-three__slider__item slick-last">
+                    <a href="projects-details.html">
+                        <img src="{{asset('assets/images/gallery_4.jpg')}}" alt="Project Four">
+                    </a>
+                </div>
+                <div class="srex-portfolio-three__slider__item">
+                    <a href="projects-details.html">
+                        <img src="{{asset('assets/images/gallery_5.jpg')}}" alt="Project Two">
+                    </a>
+                </div>
+                <div class="srex-portfolio-three__slider__item">
+                    <a href="projects-details.html">
+                        <img src="{{asset('assets/images/gallery_6.jpg')}}" alt="Project Three">
+                    </a>
+                </div>
+                    <div class="srex-portfolio-three__slider__item">
+                    <a href="projects-details.html">
+                        <img src="{{asset('assets/images/gallery_7.jpg')}}" alt="Project Three">
+                    </a>
+                </div>
+                    <div class="srex-portfolio-three__slider__item">
+                    <a href="projects-details.html">
+                        <img src="{{asset('assets/images/gallery_8.jpg')}}" alt="Project Three">
+                    </a>
+                </div>
+                    <div class="srex-portfolio-three__slider__item">
+                    <a href="projects-details.html">
+                        <img src="{{asset('assets/images/gallery_9.jpg')}}" alt="Project Three">
+                    </a>
+                </div>
+                  
+            </div>
+        </div>
+    </div>
+</section>
+
 
     @include('partials.front.contact-form')
 
