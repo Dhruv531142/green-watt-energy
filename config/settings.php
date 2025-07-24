@@ -13,6 +13,7 @@ return [
     'branch1_address'=>"105 green Walt Energy ,Business Squre, Zanzarda Chowkdi,Junagadh-362001",
     'branch2_address'=>'GWE Warehouse,Behind Navnidhi International School,Opp.Swarg Residency ,Kholwad,Surat-395006',
     'branch3_address'=>'213 Green Watt Energy,Blue Stone Complex,Sarthana Jakatnaka, surat-395006',
+    'branch4_address'=>'GREEN WATT ENERGY 110, Adarsh Silver Industrial Estate, Nr. Pelican Estate, Kathwada GIDC, Ahmedabad -382430',
     'branch1_phone'=>'+918469042020',
     'branch1_mobile'=>'8469042020',
      'branch2_phone'=>'+919974132020',

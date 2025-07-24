@@ -149,7 +149,6 @@
                             {{ config('settings.branch1_address') }}
                         </a>
                     </p>
-                  
                     <p>
                         <strong>Phone:</strong>
                         <a href="tel:{{ config('settings.branch1_phone') }}" class="text-decoration-none">
@@ -174,7 +173,6 @@
                             {{ config('settings.branch2_address') }}
                         </a>
                     </p>
-                   
                     <p>
                         <strong>Phone:</strong>
                         <a href="tel:{{ config('settings.branch2_phone') }}" class="text-decoration-none">
@@ -191,7 +189,7 @@
                         <a href="{{ config('settings.branch3_map_url') }}" target="_blank" class="text-danger text-decoration-none d-inline-block">
                             <i class="fas fa-map-marker-alt fa-2x mb-2"></i>
                         </a>
-                        <h5 class="fw-semibold">Corporate OfFice</h5>
+                        <h5 class="fw-semibold">Corporate Office</h5>
                     </div>
                     <p class="mb-1">
                         <strong>Address:</strong>
@@ -199,7 +197,6 @@
                             {{ config('settings.branch3_address') }}
                         </a>
                     </p>
-                   
                     <p>
                         <strong>Phone:</strong>
                         <a href="tel:{{ config('settings.branch3_phone') }}" class="text-decoration-none">
@@ -209,9 +206,34 @@
                 </div>
             </div>
 
+            <!-- Branch 4 (New Branch) -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card h-100 shadow-sm border-0 p-4 text-center">
+                    <div class="mb-3">
+                        <a href=" https://share.google/WYT41xlXGfRBWAqO4" target="_blank" class="text-danger text-decoration-none d-inline-block">
+                            <i class="fas fa-map-marker-alt fa-2x mb-2"></i>
+                        </a>
+                        <h5 class="fw-semibold">Satellite Branch</h5>
+                    </div>
+                    <p class="mb-1">
+                        <strong>Address:</strong>
+                        <a href="https://share.google/WYT41xlXGfRBWAqO4" target="_blank" class="text-decoration-none">
+                            {{ config('settings.branch4_address', 'Satellite, Ahmedabad, Gujarat') }}
+                        </a>
+                    </p>
+                   {{--  <p>
+                        <strong>Phone:</strong>
+                        <a href="tel:{{ config('settings.branch3_phone') }}" class="text-decoration-none">
+                            {{ config('settings.branch3_mobile') }}
+                        </a>
+                    </p> --}}
+                </div>
+            </div>
+
         </div>
     </div>
 </section>
+
 
 
     <div class="map_area">
