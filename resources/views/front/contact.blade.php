@@ -221,12 +221,12 @@
                             {{ config('settings.branch4_address', 'Satellite, Ahmedabad, Gujarat') }}
                         </a>
                     </p>
-                   {{--  <p>
+                     <p>
                         <strong>Phone:</strong>
-                        <a href="tel:{{ config('settings.branch3_phone') }}" class="text-decoration-none">
-                            {{ config('settings.branch3_mobile') }}
+                        <a href="tel:{{ config('settings.branch4_phone') }}" class="text-decoration-none">
+                            {{ config('settings.branch4_mobile') }}
                         </a>
-                    </p> --}}
+                    </p> 
                 </div>
             </div>
 
