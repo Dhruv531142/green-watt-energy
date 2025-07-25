@@ -128,64 +128,58 @@
                 </div>
                 <div class="col-lg-12 col-12">
                     <div class="srex-info-box srex-info-box--feature-box">
-                        <div class="row">
-                            <div class="col-md-4 col-12">
-                                <div class="srex-info-box__item wow ud-fade-in-up text-center" data-wow-duration="1s">
-                                    <div class="d-flex justify-content-center align-items-center mb-3">
-                                        <div class="srex-info-box__item__img">
-                                            <img src="{{ asset('assets/images/about-us/our-mission.svg') }}"
-                                                class="srex-info-box__item__logo" alt="Our Mission"
-                                                style="max-width: 60px;">
-                                        </div>
-                                    </div>
-                                    <h3 class="srex-info-box__item__text mb-3">Our Mission</h3>
-                                    <ul class="text-start d-inline-block text-muted" style="max-width: 320px;">
-                                        <li>Keeping the customer at the center of all we do.</li>
-                                        <li>Operating assets and executing projects at benchmark level through technology &
-                                            innovation.</li>
-                                        <li>Sustainable growth with a focus on profitability and market leadership.</li>
-                                        <li>Creating an empowered workforce driven by passion and purpose.</li>
-                                        <li>‘Leadership with Care’ for all stakeholders.</li>
-                                    </ul>
-                                </div>
+                      <div class="row">
+    <div class="col-md-4 col-12">
+        <div class="srex-info-box__item wow ud-fade-in-up text-center" data-wow-duration="1s">
+            <div class="d-flex justify-content-center align-items-center mb-3">
+                <div class="srex-info-box__item__img">
+                    <img src="{{ asset('assets/images/about-us/our-mission.svg') }}"
+                        class="srex-info-box__item__logo" alt="Our Mission"
+                        style="max-width: 60px;">
+                </div>
+            </div>
+            <h3 class="srex-info-box__item__text mb-3">Our Mission</h3>
+            <p class="mb-3">
+                Keeping the customer at the center of all we do. We operate assets and execute projects at benchmark levels through technology and innovation. Our focus is on sustainable growth, profitability, and market leadership. We aim to create an empowered workforce driven by passion and purpose, and practice ‘Leadership with Care’ for all stakeholders.
+            </p>
+        </div>
+    </div>
 
-                            </div>
-                            <div class="col-md-4 col-12">
-                                <div class="srex-info-box__item wow ud-fade-in-up" data-wow-duration="1.3s">
-                                    <div class="d-flex justify-content-between align-items-center">
-                                        <div class="srex-info-box__item__img">
-                                            <img src="{{ asset('assets/images/about-us/our-vision.svg') }}"
-                                                class="srex-info-box__item__logo" alt="BrightSun Support">
-                                        </div>
-                                    </div>
-                                    <h3 class="srex-info-box__item__text">
-                                        Our Vision
-                                    </h3>
-                                    <p class="mb-3">
-                                        “Empower a billion lives through sustainable, affordable, and innovative energy
-                                        solutions.”
+    <div class="col-md-4 col-12">
+        <div class="srex-info-box__item wow ud-fade-in-up" data-wow-duration="1.3s">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="srex-info-box__item__img">
+                    <img src="{{ asset('assets/images/about-us/our-vision.svg') }}"
+                        class="srex-info-box__item__logo" alt="BrightSun Support">
+                </div>
+            </div>
+            <h3 class="srex-info-box__item__text">
+                Our Vision
+            </h3>
+            <p class="mb-3">
+                “Empower a billion lives through sustainable, affordable, and innovative energy solutions.”
+            </p>
+        </div>
+    </div>
 
+    <div class="col-md-4 col-12">
+        <div class="srex-info-box__item wow ud-fade-in-up" data-wow-duration="1.6s">
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="srex-info-box__item__img">
+                    <img src="{{ asset('assets/images/about-us/Aim.svg') }}"
+                        class="srex-info-box__item__logo" alt="SolarPro Solutions">
+                </div>
+            </div>
+            <h3 class="srex-info-box__item__text">
+                Our Values
+            </h3>
+            <p class="mb-3">
+                Safety, Care, Agility, Learning, Ethics
+            </p>
+        </div>
+    </div>
+</div>
 
-                                    </p>
-                                </div>
-                            </div>
-                            <div class="col-md-4 col-12">
-                                <div class="srex-info-box__item wow ud-fade-in-up" data-wow-duration="1.6s">
-                                    <div class="d-flex justify-content-between align-items-center">
-                                        <div class="srex-info-box__item__img">
-                                            <img src="{{ asset('assets/images/about-us/Aim.svg') }}"
-                                                class="srex-info-box__item__logo" alt="SolarPro Solutions">
-                                        </div>
-                                    </div>
-                                    <h3 class="srex-info-box__item__text">
-                                        Our Values
-                                    </h3>
-                                    <p class="mb-3">
-                                        Safety, Care, Agility, Learning, Ethics
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
                     </div>
                 </div>
             </div>
