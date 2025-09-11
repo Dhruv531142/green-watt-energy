@@ -54,7 +54,15 @@
     @yield('style')
 </head>
 <body class="body-wrapper home-one" data-scroll-animation="true">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DQ4K17XX48"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
 
+  gtag('config', 'G-DQ4K17XX48');
+</script>
 @include('partials.front.header')
 @if($errors->any())
 @foreach ($errors->all() as $error)
